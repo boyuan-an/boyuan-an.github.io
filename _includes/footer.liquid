@@ -11,7 +11,7 @@
   {% endif %}
 {% endcapture %}
 
-{% if page.permalink == '/' %}
+{% if page.permalink == '/' or page.home_style %}
   <footer class="home-footer" role="contentinfo">
     <div class="home-footer-inner">
       <span
@@ -19,7 +19,7 @@
         {{ site.first_name -}}
       </span>
       <span>Built with <a href="https://jekyllrb.com/">Jekyll</a> &amp; <a href="https://github.com/alshedivat/al-folio">al-folio</a></span>
-      <a href="#about">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="{% if page.permalink == '/' %}#about{% else %}#top{% endif %}">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 {% elsif site.footer_fixed %}

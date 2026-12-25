@@ -1,0 +1,26 @@
+{%- comment -%} Experience list from _data/experience.yml {%- endcomment -%}
+<ul class="home-experience">
+  {% for item in site.data.experience %}
+    <li>
+      <img
+        class="home-experience-{{ item.shape | default: 'seal' }}"
+        src="{{ item.logo | prepend: '/assets/img/experience/' | relative_url }}"
+        alt=""
+        width="96"
+        height="{% if item.shape == 'wordmark' %}64{% else %}96{% endif %}"
+        loading="lazy"
+        decoding="async"
+      >
+      <div class="home-experience-body">
+        <h3><a href="{{ item.url }}">{{ item.name }}</a></h3>
+        {% if item.role %}
+          <p class="home-experience-role">{{ item.role | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        {% endif %}
+        {% if item.detail %}{{ item.detail | markdownify }}{% endif %}
+        {% if item.time %}
+          <p class="home-experience-time">{{ item.time }}</p>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

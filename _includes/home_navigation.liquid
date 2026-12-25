@@ -1,19 +1,33 @@
-<a class="home-skip-link" href="#about">Skip to content</a>
+{%- comment -%} On the homepage the links jump to its sections, on other pages in the same look they lead back to them. {%- endcomment -%}
+{% assign home = site.pages | where: 'permalink', '/' | first %}
+{% assign home_url = '/' | relative_url %}
+{% if page.permalink == '/' %}{% assign home_url = '' %}{% endif %}
+<a class="home-skip-link" href="{% if page.permalink == '/' %}#about{% else %}#{{ page.title | slugify }}{% endif %}">Skip to content</a>
 <header class="home-masthead">
   <nav class="home-nav" aria-label="Main navigation">
     <a class="home-wordmark" href="{{ '/' | relative_url }}">Boyuan An<span aria-hidden="true">.</span></a>
     <div class="home-nav-links">
-      <a href="#about">About</a>
-      {% if page.selected_papers -%}
-        <a href="#publications">Publications</a>
+      <a class="home-nav-extra" href="{{ home_url }}#about">About</a>
+      {% if home.announcements.enabled -%}
+        <a class="home-nav-extra" href="{{ home_url }}#news">News</a>
       {%- endif %}
-      {% if page.selected_projects -%}
-        <a href="#projects">Projects</a>
+      {% if home.selected_papers -%}
+        <a href="{{ home_url }}#publications">Publications</a>
+      {%- endif %}
+      {% if home.selected_projects -%}
+        <a href="{{ home_url }}#projects">Projects</a>
+      {%- endif %}
+      {% if home.experience -%}
+        <a class="home-nav-extra" href="{{ home_url }}#experience">Experience</a>
       {%- endif %}
       {% if site.enable_darkmode %}
         <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
-          <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
-          <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
+          <svg id="light-toggle-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.4A8.7 8.7 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9z" />
+          </svg>
+          <svg id="light-toggle-light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.4" /><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.35 5.35 6.9 6.9M17.1 17.1l1.55 1.55M5.35 18.65 6.9 17.1M17.1 6.9l1.55-1.55" />
+          </svg>
         </button>
       {% endif %}
     </div>

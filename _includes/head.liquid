@@ -3,12 +3,8 @@
 
 <!-- Bootstrap & MDB -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
-<link
-  rel="stylesheet"
-  href="{{ site.third_party_libraries.mdb.url.css }}"
-  integrity="{{ site.third_party_libraries.mdb.integrity.css }}"
-  crossorigin="anonymous"
->
+<!-- MDB 4.20.0 from this site, not from a CDN: a style sheet that cannot be reached would leave the whole page blank -->
+<link rel="stylesheet" href="{{ '/assets/third_party/mdb.min.css' | relative_url }}">
 
 {% if page.pretty_table %}
   <!-- Bootstrap Table -->
@@ -24,12 +20,18 @@
 <!-- Fonts & Icons -->
 <link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
 <link defer rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
-<link
-  defer
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
+{% if page.permalink == '/' or page.home_style %}
+  <!-- The homepage has its own fonts (_sass/_home.scss) and does not wait for Google Fonts -->
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/newsreader-latin.woff2' | relative_url }}" crossorigin>
+{% else %}
+  <link
+    defer
+    rel="stylesheet"
+    type="text/css"
+    href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
+  >
+{% endif %}
 
 <!-- Code Syntax Highlighting -->
 <link

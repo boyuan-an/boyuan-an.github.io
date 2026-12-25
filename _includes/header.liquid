@@ -1,4 +1,4 @@
-{% if page.permalink == '/' %}
+{% if page.permalink == '/' or page.home_style %}
   {% include home_navigation.liquid %}
 {% else %}
   <header>

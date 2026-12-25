@@ -1,0 +1,20 @@
+# News: the homepage shows the newest ones (number: "announcements: limit" in _pages/about.md), /news/ shows all.
+# date: year-month-day, shown as "Nov 2026"; the order in this file does not matter. text: one line of Markdown.
+
+- date: 2026-12-01
+  text: "[EgoPush](https://ai4ce.github.io/EgoPush/) was accepted to IEEE Robotics and Automation Letters (RA-L) in the first round of review and will be presented at ICRA 2027."
+
+- date: 2026-11-17
+  text: "[AgilePE](https://arxiv.org/abs/2608.14135) was accepted to IEEE Robotics and Automation Letters (RA-L) and will be presented at ICRA 2027."
+
+- date: 2026-11-12
+  text: "[GALATEA](https://boyuan-an.github.io/GALATEA/) was presented at the [Scaling H2R workshop](https://scaling-h2r-corl.github.io/) at CoRL 2026 in Austin."
+
+- date: 2026-10-25
+  text: "We released the [code of GALATEA](https://github.com/boyuan-an/GALATEA), a general hand-object interaction (HOI) tracker: one policy for many objects and trajectories."
+
+- date: 2026-06-01
+  text: "[Tracailer](https://arxiv.org/abs/2502.19832) was presented at ICRA 2026 in Vienna."
+
+- date: 2025-09-11
+  text: "[Tracailer](https://arxiv.org/abs/2502.19832) was published in IEEE Transactions on Automation Science and Engineering (T-ASE)."

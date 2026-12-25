@@ -1,0 +1,48 @@
+# Experience, the last section of the homepage, shown in this order.
+# logo: file in assets/img/experience, a round seal unless shape says square or wordmark; role and detail: one line of Markdown each; time is printed as written; all three may be left out.
+
+- name: University of California, Berkeley
+  url: https://www.berkeley.edu/
+  logo: berkeley.svg
+  role: Visiting Student, [MSC&nbsp;Lab](https://msc.berkeley.edu/)
+  detail: "Advisors: Prof.&nbsp;[Masayoshi&nbsp;Tomizuka](https://me.berkeley.edu/people/masayoshi-tomizuka/){:.advisor}, Prof.&nbsp;[Mingyu&nbsp;Ding](https://dingmyu.github.io/){:.advisor}"
+  time: Jun 2026 – Present
+
+- name: Sharpa
+  url: https://www.sharpa.com/
+  logo: sharpa.svg
+  shape: wordmark
+  role: Research Intern
+  detail: "Advisor: [Kaifeng&nbsp;Zhang](https://alexkfzhang.github.io/){:.advisor}"
+  time: Jul – Sep 2026
+
+- name: New York University
+  url: https://www.nyu.edu/
+  logo: nyu.svg
+  shape: square
+  role: Visiting Student, [AI4CE&nbsp;Lab](https://ai4ce.github.io/)
+  detail: "Advisor: Prof.&nbsp;[Chen&nbsp;Feng](https://scholar.google.com/citations?user=YeG8ZM0AAAAJ&hl=en){:.advisor}"
+  time: Jun – Sep 2025
+
+- name: Direct Drive Tech
+  url: https://shop.directdrive.com/
+  logo: direct-drive.svg
+  shape: wordmark
+  role: Intern
+  detail: Reinforcement learning for the TITA wheel-legged robot
+  time: Mar – Jun 2025
+
+- name: ZJU FAST Lab
+  url: https://github.com/ZJU-FAST-Lab
+  logo: fast-lab.svg
+  shape: wordmark
+  role: Undergraduate Researcher
+  detail: "Advisor: Prof.&nbsp;[Fei&nbsp;Gao](https://scholar.google.com/citations?user=4RObDv0AAAAJ&hl=en){:.advisor}"
+  time: Aug 2024 – Jun 2025
+
+- name: Zhejiang University
+  url: https://www.zju.edu.cn/english/
+  logo: zju.svg
+  role: Undergraduate Student
+  detail: "Major: Robotics Engineering (Honors Program)"
+  time: Sep 2023 – Jun 2027 (expected)
