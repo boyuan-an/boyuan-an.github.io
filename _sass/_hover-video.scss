@@ -1,4 +1,4 @@
-// Covers with a clip that plays on hover, and the dialog that shows the clip large.
+// Covers with a clip that plays on hover or, on phones and tablets, when scrolled to, and the dialog that shows the clip large.
 // Markup: _includes/hover_video.liquid, behaviour: assets/js/hover-video.js
 // Translucent whites are custom properties on purpose: the site's CSS minifier turns rgba(255, 255, 255, a) into an invalid colour.
 .hover-video {

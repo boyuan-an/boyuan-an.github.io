@@ -1,16 +1,24 @@
 {%- comment -%}
-  Still cover with a short muted clip: the clip plays while the mouse is anywhere on the entry (its li); a click, tap or Enter on the cover opens it large.
+  Still cover with a short muted clip: the clip plays while the mouse is anywhere on the entry (its li), on phones and tablets when the cover is
+  scrolled to; a click, tap or Enter on the cover opens it large.
   Behaviour: assets/js/hover-video.js. Looks: _sass/_hover-video.scss. Without JavaScript the link opens the video file.
+  If there is a NAME-phone.mp4 next to the clip NAME.mp4, phones and tablets play that lighter version inside the cover.
   Parameters: image (file in assets/img/publication_preview), video (file in assets/video/publication_preview), title, alt,
   speed (optional, such as "3x speed": shown with the clip when the footage is sped up)
 {%- endcomment -%}
 {% assign cover = include.image | prepend: '/assets/img/publication_preview/' %}
 {% assign cover_base = cover | remove: '.jpg' | remove: '.jpeg' | remove: '.png' %}
 {% assign cover_alt = include.alt | default: include.title %}
+{% assign clip = include.video | prepend: '/assets/video/publication_preview/' %}
+{% assign phone_clip = clip | replace: '.mp4', '-phone.mp4' %}
+{% assign phone_file = site.static_files | where: 'path', phone_clip | first %}
 <a
   class="hover-video"
-  href="{{ include.video | prepend: '/assets/video/publication_preview/' | relative_url }}"
+  href="{{ clip | relative_url }}"
   data-title="{{ include.title | escape }}"
+  {% if phone_file %}
+    data-phone="{{ phone_clip | relative_url }}"
+  {% endif %}
   {% if include.speed %}
     data-speed="{{ include.speed | escape }}"
   {% endif %}
